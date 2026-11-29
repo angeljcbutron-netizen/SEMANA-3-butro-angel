@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   SIMTELE-RISK | Semana 2
+  </title>
+  <link href="estilos.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <header>
+   <div class="wrap">
+    <small>
+     DESAFÍO INTEGRADOR · MÉTODOS NUMÉRICOS
+    </small>
+    <h1>
+     SIMTELE
+     <span>
+      RISK
+     </span>
+    </h1>
+    <p>
+     Semana 2 · Cuatro módulos numéricos, escenarios e historial
+    </p>
+   </div>
+  </header>
+  <main class="wrap">
+   <h2>
+    Cuatro casos de estudio
+   </h2>
+   <section class="cards">
+    <article>
+     <span class="tag">
+      Módulo 01
+     </span>
+     <h3>
+      Detención de emergencia
+     </h3>
+     <p>
+      dx/dt = v; dv/dt = −a(v,t)
+     </p>
+     <p>
+      Estudia tiempo y distancia de frenado. Semana 2: RK2/RK4, integración y raíces disponibles abajo.
+     </p>
+     <details>
+      <summary>
+       Escenarios definidos
+      </summary>
+      <p>
+       <b>
+        Normal:
+       </b>
+       v₀=5 m/s, a=1 m/s².
+       <b>
+        Estrés:
+       </b>
+       v₀=7 m/s, a=0.8 m/s².
+       <b>
+        Mal condicionado:
+       </b>
+       subexperimento de estimación de tiempo con desaceleración cercana a cero; analizar sensibilidad, sin equipararla a riesgo físico.
+      </p>
+     </details>
+    </article>
+    <article>
+     <span class="tag">
+      Módulo 02 · Sistemas lineales de semana 1 conservados
+     </span>
+     <h3>
+      Deterioro mecánico
+     </h3>
+     <p>
+      D(t)=D₀+αt+βt²
+     </p>
+     <p>
+      Calibración auxiliar Ax=b, matriz SPD 4×4. Métodos: Jacobi, Gauss-Seidel, LU y gradiente conjugado.
+     </p>
+     <details>
+      <summary>
+       Escenarios definidos
+      </summary>
+      <p>
+       <b>
+        Normal:
+       </b>
+       SPD bien condicionada.
+       <b>
+        Estrés:
+       </b>
+       perturbación del vector b.
+       <b>
+        Mal condicionado:
+       </b>
+       SPD con número de condición elevado.
+      </p>
+     </details>
+    </article>
+    <article>
+     <span class="tag">
+      Módulo 03
+     </span>
+     <h3>
+      Oscilaciones por viento
+     </h3>
+     <p>
+      x'=v; v'=(F(t)−cv−kx)/m
+     </p>
+     <p>
+      Semana 2: RK2/RK4 e integración disponibles abajo.
+     </p>
+     <details>
+      <summary>
+       Escenarios definidos
+      </summary>
+      <p>
+       <b>
+        Normal:
+       </b>
+       m=1000 kg, c=400 N·s/m, k=2000 N/m, F=0.
+       <b>
+        Estrés:
+       </b>
+       fuerza periódica más intensa.
+       <b>
+        Mal condicionado:
+       </b>
+       subexperimento de identificación de parámetros con datos casi redundantes.
+      </p>
+     </details>
+    </article>
+    <article>
+     <span class="tag">
+      Módulo 04
+     </span>
+     <h3>
+      Reconstrucción de sensores
+     </h3>
+     <p>
+      y(t)=sin(t)
+     </p>
+     <p>
+      Semana 2: Lagrange, Newton dividido y splines disponibles abajo.
+     </p>
+     <details>
+      <summary>
+       Escenarios definidos
+      </summary>
+      <p>
+       <b>
+        Normal:
+       </b>
+       nodos equiespaciados y sin ruido.
+       <b>
+        Estrés:
+       </b>
+       datos con ruido moderado y puntos ocultos.
+       <b>
+        Mal condicionado:
+       </b>
+       interpolación polinómica de grado elevado con nodos desfavorables.
+      </p>
+     </details>
+    </article>
+   </section>
+   <section class="panel" id="lab2">
+    <h2>
+     Laboratorio de los cuatro módulos · Semana 2
+    </h2>
+    <p>
+     Selecciona un caso, elige el escenario y ejecuta. Puedes modificar los valores para comparar resultados.
+    </p>
+    <div class="controls">
+     <label>
+      Módulo
+      <select id="module">
+       <option value="detencion">
+        01 · Detención de emergencia
+       </option>
+       <option value="deterioro">
+        02 · Deterioro mecánico
+       </option>
+       <option value="oscilaciones">
+        03 · Oscilaciones por viento
+       </option>
+       <option value="sensores">
+        04 · Reconstrucción de sensores
+       </option>
+      </select>
+     </label>
+     <label>
+      Escenario
+      <select id="scenario2">
+       <option value="NORMAL">
+        NORMAL
+       </option>
+       <option value="ESTRES">
+        ESTRÉS
+       </option>
+       <option value="MAL_CONDICIONADO">
+        MAL CONDICIONADO
+       </option>
+      </select>
+     </label>
+    </div>
+    <h3>
+     Modelo matemático
+    </h3>
+    <p class="help">
+     Esta fórmula describe lo que se quiere estudiar. Cambia los parámetros, ejecuta y observa cómo cambian los resultados.
+    </p>
+    <p id="model">
+    </p>
+    <p class="help" id="source">
+    </p>
+    <h3>
+     Parámetros de entrada
+    </h3>
+    <p class="help">
+     ¿No sabes qué número colocar? Debajo de cada campo encontrarás qué significa, para qué sirve y un ejemplo.
+    </p>
+    <div class="controls" id="parameters">
+    </div>
+    <details>
+     <summary>
+      ¿Qué significa cada escenario?
+     </summary>
+     <p>
+      <b>
+       NORMAL:
+      </b>
+      valores base.
+      <b>
+       ESTRÉS:
+      </b>
+      condiciones más exigentes del modelo.
+      <b>
+       MAL CONDICIONADO:
+      </b>
+      se busca sensibilidad matemática; no significa automáticamente riesgo físico. Algunos casos se incluyen como demostraciones exploratorias y deben reforzarse para probar condicionamiento cuantitativo.
+     </p>
+    </details>
+    <details>
+     <summary>
+      ¿Qué son error, residuo, paso y tolerancia?
+     </summary>
+     <p>
+      <b>
+       Error:
+      </b>
+      diferencia con una referencia.
+      <b>
+       Residuo:
+      </b>
+      qué tanto incumple una ecuación el resultado.
+      <b>
+       Paso:
+      </b>
+      tamaño de cada intervalo del cálculo.
+      <b>
+       Tolerancia:
+      </b>
+      umbral de parada de un método iterativo. Un error pequeño en pocos puntos no garantiza exactitud en todo el intervalo.
+     </p>
+    </details>
+    <div class="controls">
+     <button class="primary" id="run2">
+      Ejecutar simulación
+     </button>
+     <button id="save2">
+      Guardar en MySQL
+     </button>
+     <button id="reload2">
+      Relanzar con entradas actuales
+     </button>
+    </div>
+    <p id="msg2" role="status">
+    </p>
+    <div id="output2">
+    </div>
+   </section>
+   <section class="panel" id="historypanel">
+    <h2>
+     Historial de simulaciones
+    </h2>
+    <p class="help">
+     ¿Para qué sirve? Guarda una prueba y vuelve a abrirla después, sin repetir los cálculos.
+    </p>
+    <p>
+     Guarda una simulación, reinicia el navegador y presiona «Buscar historial». Abrir recupera los resultados originales; relanzar vuelve a calcular.
+    </p>
+    <button id="historybtn">
+     Buscar historial
+    </button>
+    <div id="history">
+    </div>
+   </section>
+   <section class="panel">
+    <h2>
+     Laboratorio de sistemas lineales · Módulo 2
+    </h2>
+    <p class="help">
+     ¿Para qué sirve? Resuelve cuatro ecuaciones con cuatro incógnitas y compara qué método llega a la respuesta.
+    </p>
+    <p>
+     Resolvemos
+     <b>
+      Ax=b
+     </b>
+     con matriz simétrica definida positiva (SPD). Los cuatro métodos usan exactamente la misma matriz y vector. Los escenarios son ejemplos sintéticos reproducibles.
+    </p>
+    <div class="controls">
+     <label>
+      Escenario
+      <select id="scenario">
+       <option value="normal">
+        NORMAL
+       </option>
+       <option value="stress">
+        ESTRÉS
+       </option>
+       <option value="bad">
+        MAL CONDICIONADO
+       </option>
+      </select>
+     </label>
+     <label>
+      Tolerancia del residuo relativo
+      <input id="tol" max="0.1" min="0.000000000001" step="0.00000001" type="number" value="0.00000001"/>
+      <small class="field-help">
+       ¿Qué colocar? Un número pequeño, como 0.00000001. Indica cuándo detener las aproximaciones.
+      </small>
+     </label>
+     <label>
+      Máximo de iteraciones
+      <input id="maxit" max="10000" min="1" type="number" value="2000"/>
+      <small class="field-help">
+       ¿Qué colocar? Por ejemplo 2000. Es el máximo de intentos que permitimos al método.
+      </small>
+     </label>
+    </div>
+    <div class="controls">
+     <button id="load">
+      Cargar escenario
+     </button>
+     <button class="primary" id="solve">
+      Ejecutar métodos
+     </button>
+    </div>
+    <p class="help">
+     Edita los números separados por comas o espacios. La aplicación valida simetría y definida positividad mediante Cholesky. Si un método no converge, se reporta sin ocultarlo.
+    </p>
+    <div class="twocol">
+     <label>
+      Matriz A (una fila por línea)
+      <textarea id="matrix" rows="5" spellcheck="false"></textarea>
+      <small class="field-help">
+       Cada línea tiene cuatro números. Son los coeficientes de las ecuaciones que queremos resolver.
+      </small>
+     </label>
+     <label>
+      Vector b (4 valores)
+      <textarea id="vector" rows="5" spellcheck="false"></textarea>
+      <small class="field-help">
+       Coloca cuatro números. Son los resultados del lado derecho de las ecuaciones.
+      </small>
+     </label>
+    </div>
+    <div id="status" role="status">
+    </div>
+    <div id="reference">
+    </div>
+    <div id="results">
+    </div>
+    <div id="iterations">
+    </div>
+    <div id="plots">
+    </div>
+    <div id="interpretation">
+    </div>
+   </section>
+   <section class="panel">
+    <h2>
+     Modelo relacional y persistencia
+    </h2>
+    <p class="help">
+     ¿Para qué sirve? Muestra cómo se relacionan las tablas que guardan tus pruebas en MySQL.
+    </p>
+    <p>
+     <b>
+      Interfaz:
+     </b>
+     HTML, CSS, JavaScript.
+     <b>
+      Semana 2:
+     </b>
+     PHP + MySQL con seis entidades, parámetros ejecutados y resultados completos guardados.
+    </p>
+    <pre>caso_estudio (id PK, nombre, modelo_version)
+   └── escenario (id PK, caso_id FK, tipo, parametros_json, fuente_datos)
+        └── simulacion (id PK, escenario_id FK, fecha, estado)
+             └── ejecucion_metodo (id PK, simulacion_id FK, metodo, tolerancia, paso, max_iter, convergio, tiempo_ms)
+                  ├── iteracion_resultado (id PK, ejecucion_id FK, numero, aproximacion_json, residual, error_abs, error_rel)
+                  └── resultado_resumen (id PK, ejecucion_id FK, referencia, valor_json, metrica_error_json, interpretacion)</pre>
+   </section>
+  </main>
+  <footer>
+   SIMTELE-RISK · Métodos numéricos · Semana 2
+  </footer>
+  <script src="app.js">
+  </script>
+  <script src="numericos.js">
+  </script>
+  <script src="semana2.js">
+  </script>
+ </body>
+</html>
